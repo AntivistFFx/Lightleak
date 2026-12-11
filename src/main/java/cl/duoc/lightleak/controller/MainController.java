@@ -233,9 +233,29 @@ public class MainController {
         if (estado == null) {
             throw new IllegalArgumentException("Selecciona el estado (Nuevo o Usado).");
         }
-        Artista artista = new Artista(txtArtista.getText());
-        Genero genero = new Genero(txtGenero.getText());
-        int anio = leerEntero(txtAnio.getText(), "Año: debe ser un número entero.");
+        String nombreArtista = txtArtista.getText();
+
+        if (nombreArtista == null || nombreArtista.isBlank()) {
+            throw new IllegalArgumentException(
+                "Debes ingresar el nombre del artista para registrar el álbum."
+            );
+        }
+
+        String nombreGenero = txtGenero.getText();
+
+        if (nombreGenero == null || nombreGenero.isBlank()) {
+            throw new IllegalArgumentException(
+                "Debes ingresar el género musical del álbum."
+            );
+        }
+
+        Artista artista = new Artista(nombreArtista);
+        Genero genero = new Genero(nombreGenero);
+
+        int anio = leerEntero(
+            txtAnio.getText(),
+            "El año de publicación debe ser un número entero válido. Ejemplo: 1998."
+        );
 
         if (Vinilo.TIPO.equals(tipo)) {
             FormatoVinilo formato = cbFormato.getValue();
