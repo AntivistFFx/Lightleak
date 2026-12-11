@@ -1,17 +1,3 @@
--- =====================================================================
--- Light Leak (tienda de discos) - Base de datos (MySQL 8)
--- Crea la base de datos lightleak, sus tablas y los datos iniciales.
--- Ejecuta el script completo.
---
--- Modelo normalizado (3FN):
---   tipo_producto  catálogo de tipos (Vinilo, CD, Casette)
---   artista        un artista puede tener muchos productos
---   genero         un género puede tener muchos productos
---   producto       datos comunes; el SKU es autoincremental desde 1000
---   vinilo         datos propios del vinilo (formato y color), 1 a 1 con producto
--- El precio no se guarda: se calcula según el tipo, el estado y el artista.
--- =====================================================================
-
 DROP DATABASE IF EXISTS lightleak;
 CREATE DATABASE lightleak CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE lightleak;
